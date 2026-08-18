@@ -33,7 +33,7 @@ voice calls, and real local image & video generation — everything runs on your
 | 🚫 **Un-censor prompt engine** | Community-tested jailbreak injection for unrestricted local chat |
 | 🧩 **Bring your own model** | Mock (offline demo) → Ollama (free local) → DeepSeek / Qwen / GLM / Kimi / MiniMax / Yi (BYOK) |
 | 🎨 **Themes** | Rose (default) or **Noir** — a clean black & white look. Toggle in Settings or the sidebar |
-| ⚡ **Deploy ready** | `vercel.json` + GitHub Actions CI (typecheck + build) |
+| ⚡ **Deploy ready** | `vercel.json` + GitHub Actions CI + Vercel auto-deploy on every push to `main` |
 
 ---
 
@@ -51,7 +51,9 @@ Open **http://localhost:3200**, pick a companion, and start chatting. The defaul
 > `qwen2.5:3b` (chat brain) · `moondream` (sees photos & video) ·
 > `deepseek-r1:1.5b` (reasoning) · SD1.5 via ComfyUI (real image generation).
 
-> Requires Node.js 18.17+ / 20+. [Install pnpm](https://pnpm.io/installation) if needed: `npm i -g pnpm`
+> One-click setup (installs Ollama, pulls her brain, launches the app): `./setup.sh`
+
+> Requires Node.js 18.17+ (20+ / 22 recommended). [Install pnpm](https://pnpm.io/installation) if needed: `npm i -g pnpm`
 
 ---
 
@@ -101,7 +103,9 @@ to unlock each companion's full consenting-adult kink profile and unfiltered rol
 ```
 mkai-companion/
 ├─ public/companions/              # Real AI portraits (scarlett.png, svetlana.png, …)
-├─ scripts/generate_portraits.py   # One-shot: generate the 5 portraits via ComfyUI
+├─ scripts/
+│  ├─ generate_portraits.py        # One-shot: generate the 5 portraits via ComfyUI
+│  └─ start-comfyui.sh             # One-command ComfyUI launcher (real AI images)
 ├─ docs/                           # Local model budget + video generation guides
 ├─ src/
 │  ├─ app/
@@ -123,7 +127,13 @@ mkai-companion/
 │                                  # gateway · chinese-models · memory · storage ·
 │                                  # comfy · media
 ├─ .github/workflows/ci.yml        # GitHub Actions CI (typecheck + build)
-├─ vercel.json                     # Vercel config
+├─ setup.sh                        # One-click setup (Ollama + model + launch)
+├─ vercel.json                     # Vercel config (Next.js, auto-deploy)
+├─ next.config.ts · tsconfig.json  # Next.js + TypeScript config
+├─ tailwind.config.ts · postcss.config.mjs · src/app/globals.css  # Styling
+├─ pnpm-workspace.yaml · package.json · pnpm-lock.yaml            # pnpm + deps
+├─ .env.example                    # Environment template (no secrets)
+├─ LICENSE                         # MIT
 └─ README.md
 ```
 
@@ -159,6 +169,27 @@ are implemented here — 100% free, local-first, open source:
 
 **What we deliberately keep out:** sign-up, logins, paywalls, credit systems,
 token meters, ads, tracking, or any cloud dependency.
+
+---
+
+## 🚀 Deploy to Vercel (auto-deploy on push)
+
+This repo is wired for **continuous deployment** — every push to `main` goes live automatically.
+
+| Setting | Value |
+|---|---|
+| **Live demo** | https://mkai-companion.vercel.app |
+| **Production branch** | `main` |
+| **Stack** | Next.js 15 · React 19 · Tailwind CSS · pnpm |
+| **Build** | `next build` (see [`vercel.json`](vercel.json)) |
+| **CI** | typecheck + build on every push/PR ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) |
+
+**Deploy a fork in one click:** on Vercel, *Add New → Project → Import Git Repository → GitHub*,
+select the repo, and click **Deploy**. Vercel auto-detects Next.js + pnpm — no setup needed.
+
+> No API keys required: the default **mock** provider works with zero configuration.
+> Local-only features (Ollama chat, ComfyUI image/video generation, vision, ffmpeg)
+> need the local services running — use `./setup.sh` + `./scripts/start-comfyui.sh` locally.
 
 ---
 
