@@ -7,6 +7,8 @@ voice calls, and real local image & video generation — everything runs on your
 
 > **Your data stays in your browser.** LocalStorage only. Export or delete anytime.
 
+> **Live demo:** https://mkai-companion.vercel.app
+
 ---
 
 ## ✨ Features
