@@ -1,3 +1,5 @@
+![mkai-companion — project banner](assets/banner.svg)
+
 # MKAI Companion 💖
 
 **A free, open-source AI companion web app.** No subscriptions. No paywalls. No accounts. No tracking.
@@ -209,3 +211,8 @@ MIT — free to use, fork, and build on. Open source forever.
 ---
 
 **Made with 💖 by MKAI.**
+
+
+## Preview
+
+![mkai-companion live screenshot](assets/screenshots/mkai-companion.png)
